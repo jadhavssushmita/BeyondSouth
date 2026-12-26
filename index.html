@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beyond South • Workplace Mental Wellness & EAP</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+                    },
+                    colors: {
+                        cream: '#FAF8F5',
+                        sand: '#F2EDE4',
+                        ink: '#1C1917',
+                        muted: '#57534E',
+                        sage: {
+                            DEFAULT: '#3A5A40',
+                            dark: '#2D4732',
+                            light: '#EBF0EC'
+                        },
+                        clay: '#A65D43'
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        #preview-map { height: 380px; width: 100%; border-radius: 1.25rem; z-index: 1; }
+    </style>
+</head>
+<body class="bg-cream text-ink antialiased font-sans selection:bg-sage/20 selection:text-ink">
+
+    <!-- CLEAN MINIMALIST TOP NAV -->
+    <header class="bg-cream/90 backdrop-blur-md border-b border-ink/10 sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-6 sm:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="index.html" class="flex items-baseline gap-2 group">
+                    <span class="font-serif text-2xl sm:text-[26px] tracking-tight text-ink">Beyond South</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-sage group-hover:scale-125 transition"></span>
+                </a>
+
+                <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8 text-[13px] font-medium text-muted">
+                    <a href="#approach" class="hover:text-ink transition">Approach</a>
+                    <a href="#support" class="hover:text-ink transition">How We Help</a>
+                    <a href="#plans" class="hover:text-ink transition">EAP Plans</a>
+                    <a href="#hubs" class="hover:text-ink transition">India Hubs</a>
+                </nav>
+
+                <!-- SINGLE CLEAN SIGN-IN DROPDOWN -->
+                <div class="relative">
+                    <button
+                        type="button"
+                        id="signin-menu-btn"
+                        onclick="toggleSignInMenu()"
+                        aria-expanded="false"
+                        class="inline-flex items-center gap-2 bg-ink hover:bg-sage-dark text-cream text-[13px] font-medium px-5 py-2.5 rounded-full transition"
+                    >
+                        <span>Sign In</span>
+                        <i class="fa-solid fa-chevron-down text-[10px] opacity-80"></i>
+                    </button>
+                    <div
+                        id="signin-dropdown"
+                        class="hidden absolute right-0 mt-2.5 w-52 bg-white border border-ink/10 rounded-2xl shadow-xl py-2 text-sm z-50"
+                    >
+                        <a href="portal.html#member" class="flex items-center gap-3 px-4 py-2.5 hover:bg-cream text-ink transition">
+                            <i class="fa-regular fa-id-badge text-sage w-4 text-center"></i>
+                            <div>
+                                <div class="font-semibold text-xs">Member Portal</div>
+                                <div class="text-[11px] text-muted">Book & manage sessions</div>
+                            </div>
+                        </a>
+                        <div class="h-px bg-ink/5 my-1"></div>
+                        <a href="portal.html#counselor" class="flex items-center gap-3 px-4 py-2.5 hover:bg-cream text-ink transition">
+                            <i class="fa-solid fa-user-doctor text-sage w-4 text-center"></i>
+                            <div>
+                                <div class="font-semibold text-xs">Counselor Portal</div>
+                                <div class="text-[11px] text-muted">Slots & bookings</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- 1. HERO: CALM, WELCOMING, SOPHISTICATED -->
+        <section class="max-w-6xl mx-auto px-6 sm:px-8 pt-20 pb-24 sm:pt-28 sm:pb-32">
+            <div class="max-w-3xl">
+                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sage mb-6">
+                    Workplace Care &amp; Employee Assistance
+                </p>
+                <h1 class="font-serif text-5xl sm:text-6xl lg:text-[72px] leading-[1.03] tracking-tight text-ink">
+                    A quiet, thoughtful space to work through <span class="italic text-sage">whatever</span> you’re carrying.
+                </h1>
+                <p class="text-muted text-base sm:text-lg leading-relaxed mt-8 max-w-xl">
+                    Beyond South connects employees across India with empathetic, vetted counselors—making confidential mental health care effortless to access and completely supported by your workplace.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-4 mt-10">
+                    <a href="portal.html#member" class="inline-flex items-center gap-2.5 bg-sage hover:bg-sage-dark text-cream text-sm font-medium px-7 py-3.5 rounded-full transition">
+                        <span>Enter Member Portal</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                    <a href="#approach" class="inline-flex items-center gap-2 text-ink hover:text-sage text-sm font-medium px-4 py-3.5 transition">
+                        <span>Explore how it works</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- SUBTLE STAT STRIP -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-8 border-t border-ink/10 mt-20 pt-10">
+                <div>
+                    <div class="font-serif text-3xl sm:text-4xl text-ink">6 Sessions</div>
+                    <div class="text-xs text-muted mt-1">Included per member</div>
+                </div>
+                <div>
+                    <div class="font-serif text-3xl sm:text-4xl text-ink">15 Min</div>
+                    <div class="text-xs text-muted mt-1">Focused, low-pressure slots</div>
+                </div>
+                <div>
+                    <div class="font-serif text-3xl sm:text-4xl text-ink">50–100%</div>
+                    <div class="text-xs text-muted mt-1">Employer EAP coverage</div>
+                </div>
+                <div>
+                    <div class="font-serif text-3xl sm:text-4xl text-ink">6+ Cities</div>
+                    <div class="text-xs text-muted mt-1">Active Indian hubs</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. APPROACH (SINGLE-PAGE SCROLL) -->
+        <section id="approach" class="bg-sand/60 border-y border-ink/10 py-24 sm:py-28">
+            <div class="max-w-6xl mx-auto px-6 sm:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                    <div class="lg:col-span-5">
+                        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sage mb-4">Our Approach</p>
+                        <h2 class="font-serif text-4xl sm:text-5xl leading-[1.08] text-ink">
+                            Getting support shouldn’t feel complicated.
+                        </h2>
+                        <p class="text-muted text-sm sm:text-base leading-relaxed mt-5">
+                            Whether it’s everyday burnout, career uncertainty, family pressure, or exam stress, we designed every step to remove friction—while keeping your identity and sessions strictly private.
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-7 divide-y divide-ink/10">
+                        <div class="py-7 first:pt-0 flex gap-6">
+                            <span class="font-serif italic text-2xl text-sage w-8 shrink-0">01</span>
+                            <div>
+                                <h3 class="text-lg font-semibold text-ink">Private EAP access</h3>
+                                <p class="text-sm text-muted leading-relaxed mt-1.5">
+                                    Register with your company and sign in with your unique EAP access code. Your employer never sees who books or what is discussed.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="py-7 flex gap-6">
+                            <span class="font-serif italic text-2xl text-sage w-8 shrink-0">02</span>
+                            <div>
+                                <h3 class="text-lg font-semibold text-ink">Match with the right counselor</h3>
+                                <p class="text-sm text-muted leading-relaxed mt-1.5">
+                                    Filter by specialty, language, or city to find someone who understands your context—then reserve an open 15-minute slot in seconds.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="py-7 last:pb-0 flex gap-6">
+                            <span class="font-serif italic text-2xl text-sage w-8 shrink-0">03</span>
+                            <div>
+                                <h3 class="text-lg font-semibold text-ink">Seamless company coverage</h3>
+                                <p class="text-sm text-muted leading-relaxed mt-1.5">
+                                    Your organization’s WELLNESS50 or WELLNESS100 plan applies automatically at confirmation, with no reimbursement paperwork.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. HOW WE HELP -->
+        <section id="support" class="max-w-6xl mx-auto px-6 sm:px-8 py-24 sm:py-28">
+            <div class="max-w-2xl mb-14">
+                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sage mb-4">How We Help</p>
+                <h2 class="font-serif text-4xl sm:text-5xl leading-[1.08] text-ink">
+                    Real support for every chapter of life &amp; work.
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white border border-ink/10 rounded-3xl p-8 flex flex-col justify-between min-h-[240px]">
+                    <span class="w-10 h-10 rounded-full bg-sage-light text-sage flex items-center justify-center text-sm">
+                        <i class="fa-solid fa-leaf"></i>
+                    </span>
+                    <div class="mt-8">
+                        <h3 class="font-serif text-2xl text-ink">Stress &amp; Anxiety</h3>
+                        <p class="text-sm text-muted leading-relaxed mt-2">
+                            Practical grounding for workplace burnout, overwhelm, sleep struggles, and daily anxiety.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-ink/10 rounded-3xl p-8 flex flex-col justify-between min-h-[240px]">
+                    <span class="w-10 h-10 rounded-full bg-sage-light text-sage flex items-center justify-center text-sm">
+                        <i class="fa-solid fa-compass"></i>
+                    </span>
+                    <div class="mt-8">
+                        <h3 class="font-serif text-2xl text-ink">Life &amp; Career</h3>
+                        <p class="text-sm text-muted leading-relaxed mt-2">
+                            Thoughtful guidance through transitions, leadership pressure, confidence, and work-life balance.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-ink/10 rounded-3xl p-8 flex flex-col justify-between min-h-[240px]">
+                    <span class="w-10 h-10 rounded-full bg-sage-light text-sage flex items-center justify-center text-sm">
+                        <i class="fa-solid fa-heart"></i>
+                    </span>
+                    <div class="mt-8">
+                        <h3 class="font-serif text-2xl text-ink">Personal &amp; Family</h3>
+                        <p class="text-sm text-muted leading-relaxed mt-2">
+                            Dedicated counselors experienced with adults, teens, and students navigating academic or family stress.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. EAP PLANS -->
+        <section id="plans" class="bg-white border-y border-ink/10 py-24 sm:py-28">
+            <div class="max-w-6xl mx-auto px-6 sm:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+                    <div class="max-w-xl">
+                        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sage mb-4">EAP Plans</p>
+                        <h2 class="font-serif text-4xl sm:text-5xl leading-[1.08] text-ink">
+                            Simple, transparent company coverage.
+                        </h2>
+                    </div>
+                    <a href="portal.html#eap" class="text-sm font-medium text-sage hover:text-ink border-b border-sage/40 pb-0.5 self-start md:self-auto transition">
+                        View company plan directory →
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-cream border border-ink/10 rounded-3xl p-9 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-sm font-semibold tracking-wider text-ink bg-white border border-ink/10 px-3.5 py-1 rounded-full">WELLNESS50</span>
+                            <span class="text-xs font-semibold text-clay uppercase tracking-wider">50% Subsidy</span>
+                        </div>
+                        <h3 class="font-serif text-3xl text-ink pt-2">Shared Care</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Your partner company covers 50% of every eligible session fee, and the member pays the remaining 50% at booking.
+                        </p>
+                    </div>
+
+                    <div class="bg-sage text-cream rounded-3xl p-9 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-sm font-semibold tracking-wider text-sage bg-cream px-3.5 py-1 rounded-full">WELLNESS100</span>
+                            <span class="text-xs font-semibold text-cream/80 uppercase tracking-wider">100% Covered</span>
+                        </div>
+                        <h3 class="font-serif text-3xl text-cream pt-2">Fully Sponsored</h3>
+                        <p class="text-sm text-cream/85 leading-relaxed">
+                            Your partner company covers 100% of eligible session fees—₹0 payable by the member for zero-friction support.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. INDIA HUBS -->
+        <section id="hubs" class="max-w-6xl mx-auto px-6 sm:px-8 py-24 sm:py-28">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5 space-y-5">
+                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sage">India Hubs</p>
+                    <h2 class="font-serif text-4xl sm:text-5xl leading-[1.08] text-ink">
+                        Active communities across India.
+                    </h2>
+                    <p class="text-sm sm:text-base text-muted leading-relaxed">
+                        From Mumbai and Bengaluru to Delhi NCR, Hyderabad, Chennai, and Pune, we map anonymized hub presence while keeping every individual booking private.
+                    </p>
+                    <div class="pt-2">
+                        <a href="portal.html#hubs" class="inline-flex items-center gap-2 text-sm font-medium text-ink hover:text-sage border-b border-ink/30 pb-0.5 transition">
+                            Open full interactive map <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:col-span-7 bg-white p-3 rounded-3xl border border-ink/10 shadow-sm">
+                    <div id="preview-map"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-ink/10 bg-cream py-12">
+        <div class="max-w-6xl mx-auto px-6 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-muted">
+            <div class="flex items-center gap-3">
+                <span class="font-serif text-xl text-ink">Beyond South</span>
+                <span class="text-ink/30">|</span>
+                <span>Workplace Care &amp; Employee Assistance</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-6 font-medium text-ink/80">
+                <a href="portal.html#member" class="hover:text-sage transition">Member Portal</a>
+                <a href="portal.html#counselor" class="hover:text-sage transition">Counselor Portal</a>
+                <a href="portal.html#eap" class="hover:text-sage transition">EAP Plans</a>
+                <a href="portal.html#hubs" class="hover:text-sage transition">India Hubs</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleSignInMenu() {
+            const menu = document.getElementById("signin-dropdown");
+            const btn = document.getElementById("signin-menu-btn");
+            const isHidden = menu.classList.contains("hidden");
+            menu.classList.toggle("hidden", !isHidden);
+            btn.setAttribute("aria-expanded", String(isHidden));
+        }
+
+        document.addEventListener("click", (e) => {
+            const menu = document.getElementById("signin-dropdown");
+            const btn = document.getElementById("signin-menu-btn");
+            if (menu && btn && !menu.contains(e.target) && !btn.contains(e.target)) {
+                menu.classList.add("hidden");
+                btn.setAttribute("aria-expanded", "false");
+            }
+        });
+
+        const PREVIEW_HUBS = [
+            { name: "Mumbai", lat: 19.076, lng: 72.8777, users: 1450 },
+            { name: "Bengaluru", lat: 12.9716, lng: 77.5946, users: 1820 },
+            { name: "Delhi NCR", lat: 28.6139, lng: 77.209, users: 1290 },
+            { name: "Hyderabad", lat: 17.385, lng: 78.4867, users: 940 },
+            { name: "Chennai", lat: 13.0827, lng: 80.2707, users: 780 },
+            { name: "Pune", lat: 18.5204, lng: 73.8567, users: 860 }
+        ];
+
+        const map = L.map("preview-map", { scrollWheelZoom: false }).setView([20.5937, 78.9629], 5);
+        L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+            attribution: "&copy; OpenStreetMap &copy; CARTO"
+        }).addTo(map);
+
+        PREVIEW_HUBS.forEach(c => {
+            L.circleMarker([c.lat, c.lng], {
+                radius: Math.max(7, Math.min(17, c.users / 105)),
+                color: "#2D4732",
+                weight: 1.5,
+                fillColor: "#3A5A40",
+                fillOpacity: 0.72
+            }).addTo(map).bindPopup(`<strong>${c.name}</strong><br>${c.users.toLocaleString()} active members`);
+        });
+    </script>
+</body>
+</html>
